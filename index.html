@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1c0b2f" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff5b79'/%3E%3Cpath d='M18 38c8 10 20 10 28 0' stroke='%23fff3d4' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <title>Sunset Slapdown — Beach Brawl</title>
+  <meta name="description" content="A fast, flashy anime beach fighting game. Two rivals, one sunset, and a whole lot of slaps." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="app" data-mode="title">
+    <canvas id="game" aria-label="Sunset Slapdown fighting game"></canvas>
+
+    <!-- ░░ TITLE ░░ -->
+    <section id="titleScreen" class="title-screen">
+      <div class="title-glow" aria-hidden="true"></div>
+      <div class="title-inner">
+        <p class="kicker"><span></span> SUNSET BEACH INVITATIONAL <span></span></p>
+        <h1 class="logo" aria-label="Sunset Slapdown">
+          <span class="logo-sunset">SUNSET</span>
+          <span class="logo-main">SLAP<span class="logo-down">DOWN</span></span>
+          <span class="logo-shine" aria-hidden="true"></span>
+        </h1>
+        <p class="tagline">Two rivals. One shoreline. <em>No mercy.</em></p>
+
+        <div class="title-actions">
+          <button id="startBtn" class="start-btn" type="button">
+            <span class="start-pulse"></span>
+            <span>START</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="micro-copy">ENTER / TAP TO BEGIN</p>
+        </div>
+
+        <div class="title-meta">
+          <div class="matchup">
+            <div class="fighter-chip coral">
+              <span class="chip-dot"></span>
+              <div><b>HANA</b><small>Blazing Coral</small></div>
+            </div>
+            <span class="versus">VS</span>
+            <div class="fighter-chip midnight">
+              <span class="chip-dot"></span>
+              <div><b>MIKA</b><small>Midnight Tide</small></div>
+            </div>
+          </div>
+          <div class="key-guide">
+            <span><kbd>A</kbd><kbd>D</kbd> MOVE</span>
+            <span><kbd>J</kbd> SLAP</span>
+            <span><kbd>K</kbd> HEAVY</span>
+            <span><kbd>L</kbd> SPECIAL</span>
+            <span><kbd>S</kbd> GUARD</span>
+          </div>
+        </div>
+      </div>
+      <div class="title-footer">
+        <span>ROUNDS: BEST OF 3</span>
+        <span class="footer-mark">☀ 7:42 PM</span>
+        <span>60 SECOND RUMBLE</span>
+      </div>
+    </section>
+
+    <!-- ░░ HUD ░░ -->
+    <section id="hud" class="hud" aria-hidden="true">
+      <div class="hud-side hud-left">
+        <div class="portrait-wrap coral-ring">
+          <canvas id="portraitP" width="160" height="160"></canvas>
+          <span class="portrait-spark"></span>
+        </div>
+        <div class="bar-stack">
+          <div class="name-row">
+            <span class="fighter-name">HANA</span>
+            <span class="fighter-title">BLAZING CORAL</span>
+          </div>
+          <div class="health-shell">
+            <div id="ghostP" class="health-ghost"></div>
+            <div id="healthP" class="health-fill coral"></div>
+            <div class="health-gloss"></div>
+            <div class="health-ticks"></div>
+          </div>
+          <div class="meter-row">
+            <span class="meter-label">HEAT</span>
+            <div class="meter-shell"><i id="meterP"></i><span></span></div>
+            <span id="specialP" class="special-ready">READY</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div id="timer" class="timer">60</div>
+        <div class="round-track">
+          <span id="roundLabel">ROUND 1</span>
+          <div class="pips">
+            <i id="pipP1"></i><i id="pipP2"></i>
+          </div>
+          <div class="pips right">
+            <i id="pipE1"></i><i id="pipE2"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-side hud-right">
+        <div class="bar-stack">
+          <div class="name-row">
+            <span class="fighter-title">MIDNIGHT TIDE</span>
+            <span class="fighter-name">MIKA</span>
+          </div>
+          <div class="health-shell reverse">
+            <div id="ghostE" class="health-ghost"></div>
+            <div id="healthE" class="health-fill midnight"></div>
+            <div class="health-gloss"></div>
+            <div class="health-ticks"></div>
+          </div>
+          <div class="meter-row reverse">
+            <span class="meter-label">HEAT</span>
+            <div class="meter-shell"><i id="meterE"></i><span></span></div>
+            <span id="specialE" class="special-ready">READY</span>
+          </div>
+        </div>
+        <div class="portrait-wrap midnight-ring">
+          <canvas id="portraitE" width="160" height="160"></canvas>
+          <span class="portrait-spark"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ░░ FLOATING UI ░░ -->
+    <div id="comboP" class="combo combo-left"><b>2</b><span>HIT<br>COMBO</span></div>
+    <div id="comboE" class="combo combo-right"><b>2</b><span>HIT<br>COMBO</span></div>
+    <div id="callout" class="callout"><span></span><b></b><span></span></div>
+    <div id="roundBanner" class="round-banner"><small>ROUND</small><b>1</b><em>FIGHT!</em></div>
+    <div class="status-strip">
+      <span id="statusHint">J SLAP · K HEAVY · L SPECIAL</span>
+      <button id="muteBtn" class="icon-btn" type="button" aria-label="Toggle sound">
+        <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zM17 8a5 5 0 010 8M19.5 5.5a9 9 0 010 13"/></svg>
+      </button>
+      <button id="pauseBtn" class="icon-btn" type="button" aria-label="Pause game">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>
+      </button>
+    </div>
+
+    <!-- ░░ TOUCH ░░ -->
+    <section id="touch" class="touch" aria-label="Touch controls">
+      <div class="touch-move">
+        <button class="tbtn tleft" data-hold="left" aria-label="Move left"><span>◀</span></button>
+        <button class="tbtn tright" data-hold="right" aria-label="Move right"><span>▶</span></button>
+      </div>
+      <div class="touch-action">
+        <button class="tbtn tblock" data-hold="block" aria-label="Guard"><small>GUARD</small><span>✚</span></button>
+        <button class="tbtn tspecial" data-action="special" aria-label="Special slap"><small>HEAT</small><b>♥</b></button>
+        <button class="tbtn theavy" data-action="heavy" aria-label="Heavy slap"><small>HEAVY</small><span>✹</span></button>
+        <button class="tbtn tlight" data-action="light" aria-label="Slap"><small>SLAP</small><span>✋</span></button>
+        <button class="tbtn tjump" data-action="jump" aria-label="Jump"><small>JUMP</small><span>▲</span></button>
+      </div>
+    </section>
+
+    <!-- ░░ PAUSE ░░ -->
+    <section id="pauseScreen" class="overlay-card pause-screen">
+      <div class="panel">
+        <p class="panel-kicker">TIME OUT</p>
+        <h2>PAUSED</h2>
+        <p class="panel-copy">The tide waits for no one.</p>
+        <button id="resumeBtn" class="panel-btn primary" type="button">RESUME</button>
+        <button id="quitBtn" class="panel-btn" type="button">MAIN MENU</button>
+      </div>
+    </section>
+
+    <!-- ░░ MATCH END ░░ -->
+    <section id="endScreen" class="overlay-card end-screen">
+      <div class="panel end-panel">
+        <p id="endKicker" class="panel-kicker">MATCH COMPLETE</p>
+        <h2 id="endTitle">VICTORY</h2>
+        <p id="endCopy" class="panel-copy">The sunset belongs to you.</p>
+        <div class="end-stats">
+          <div><b id="statRounds">2</b><span>ROUNDS</span></div>
+          <div><b id="statCombo">6</b><span>BEST COMBO</span></div>
+          <div><b id="statHits">18</b><span>SLAPS LANDED</span></div>
+        </div>
+        <div class="end-actions">
+          <button id="againBtn" class="panel-btn primary" type="button">PLAY AGAIN</button>
+          <button id="menuBtn" class="panel-btn" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="flash" class="flash" aria-hidden="true"></div>
+    <div id="loading" class="loading"><span></span><b>WARMING UP THE SUNSET</b></div>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
